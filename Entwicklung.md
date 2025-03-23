@@ -9,56 +9,59 @@ Diese Seite beschreibt, wie du das WPEnhancer-Plugin erweitern, testen oder debu
 ```
 WPEnhancer/
 ├── includes/
-│   └── class-wpenhancer.php        # Hauptlogik
-├── WPEnhancer.php                  # Haupt-Plugin-Datei
-├── README.md
-└── docs/
-    └── *.md                        # Dokumentation
+│   ├── class-wpenhancer-core.php       # Zentrale Initialisierung, Shortcodes, Hooks
+│   ├── class-wpenhancer-admin.php      # Admin-Menü & Kompatibilitätsprüfung
+│   ├── class-wpenhancer-api.php        # REST API & API-Key-Logik
+│   └── class-wpenhancer-usermeta.php   # Benutzerdefinierte Felder (z. B. Juror ID)
+├── WPEnhancer.php                      # Haupt-Plugin-Datei (Ladepunkt)
+├── docs/                               # Markdown-Dokus (optional)
+└── ...
 ```
 
 ---
 
-## 💡 Einstiegspunkte
+## 🧱 Strukturprinzip
 
-- **`class-wpenhancer.php`** – enthält Hauptklasse `WPEnhancer`
-- **`register_shortcodes()`** – hier neue Shortcodes registrieren
-- **`admin_page()`** – HTML für das Admin-Menü
-- **`check_api_token()`** & `handle_jurorid_submission()` – REST API Endpoints
+- **WPEnhancer.php**: Einstiegspunkt, lädt alles
+- **Init-Klasse (optional)**: Dient zur Aktivierung/Deaktivierung
+- **Core**: Registriert Shortcodes, lädt Admin/API/UserMeta-Module
+- **Shortcodes**: Als definierte Map in `WPEnhancer_Core::register_shortcodes()`
+- **REST API**: Vollständig gekapselt in `class-wpenhancer-api.php`
 
 ---
 
-## 🔍 Debugging
+## 🔄 Shortcodes definieren
 
-Aktiviere `WP_DEBUG` in deiner `wp-config.php`:
+Shortcodes werden zentral registriert:
+
+```php
+$shortcodes = [
+    'my_shortcode' => [],
+    'custom_field_display' => [],
+    'juror_id' => ['field' => 'juror_id', 'label' => 'Deine Juror ID'],
+];
+```
+
+Jeder Eintrag wird automatisch an den gemeinsamen Callback übergeben. Damit ist die Erweiterung einfach.
+
+---
+
+## 🧪 Entwicklung & Debug
+
+Aktiviere WP_DEBUG in deiner wp-config.php:
 
 ```php
 define('WP_DEBUG', true);
 define('WP_DEBUG_LOG', true);
 ```
 
-Fehler findest du dann unter:
-
+Fehler findest du in:
 ```
 wp-content/debug.log
 ```
 
 ---
 
-## 🚀 Lokale Entwicklung
+## 🔐 API-Handling
 
-1. Klone das Repository
-2. Erstelle ggf. Symlinks in `wp-content/plugins/`
-3. Arbeite im Branch `dev` oder `feature/...`
-
----
-
-## 🔄 Deployment
-
-Das Plugin kann per ZIP bereitgestellt oder über GitHub Releases verteilt werden.
-
----
-
-## ✅ Nützliche Funktionen
-
-- `get_user_meta()`, `update_user_meta()` – zur Arbeit mit Benutzerdaten
-- `get_option()`, `update_option()` – Plugin-spezifische Einstellungen
+Die REST API ist modular ausgelagert in `class-wpenhancer-api.php` und nutzt `register_rest_route()` mit Token-Check. Du kannst neue Routen ergänzen oder erweitern.
