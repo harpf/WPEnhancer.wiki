@@ -6,12 +6,12 @@ WPEnhancer erlaubt dir, eigene PHP-Snippets in dein WordPress-Projekt einzubinde
 
 ## ✨ Eingebaute Snippets
 
-### `WPEnhancer::my_custom_snippet()`
+### `WPEnhancer_Core::my_custom_snippet()`
 
 Ein einfacher Beispielsnippet, der einen Text zurückgibt:
 
 ```php
-<?php echo WPEnhancer::my_custom_snippet(); ?>
+<?php echo WPEnhancer_Core::my_custom_snippet(); ?>
 ```
 
 Ausgabe:
@@ -24,7 +24,7 @@ Dies ist ein benutzerdefiniertes Snippet!
 
 ## ⚙️ Eigene Snippets hinzufügen
 
-Du kannst neue Methoden in der Klasse `WPEnhancer` definieren, z. B.:
+Füge neue statische Methoden in `class-wpenhancer-core.php` hinzu, z. B.:
 
 ```php
 public static function my_second_snippet() {
@@ -35,13 +35,13 @@ public static function my_second_snippet() {
 Dann kannst du es im Theme oder Plugin verwenden:
 
 ```php
-<?php echo WPEnhancer::my_second_snippet(); ?>
+<?php echo WPEnhancer_Core::my_second_snippet(); ?>
 ```
 
 ---
 
 ## 🧠 Best Practices
 
-- Nutze statische Methoden (`public static function`)
-- Verwende sprechende Funktionsnamen
-- Rückgabe immer als String (für Templates gedacht)
+- Verwende statische Methoden (`public static function`)
+- Gib die Daten als `string` zurück
+- Nutze die Klasse `WPEnhancer_Core` als zentralen Ort
