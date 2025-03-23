@@ -4,7 +4,7 @@
 - [🚀 Installation](Installation)
 - [💡 Shortcodes verwenden](Shortcodes)
 - [🧩 Snippets nutzen](Snippets)
-- [🔐 API-Dokumentation](API-Dokumentation)
+- [🔐 API-Dokumentation](API-Documentation)
 - [🧪 Entwicklung](Entwicklung)
 - [🛣 Roadmap](Roadmap)
 - [🤝 Mitwirken](Mitwirken)
